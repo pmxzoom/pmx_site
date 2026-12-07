@@ -1,11 +1,49 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>pmx_site</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="pmx_site 静态站点">
+  <meta name="robots" content="index, follow">
+  <title>pmx_site</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f7f8fa;
+      color: #222;
+      padding: 24px;
+    }
+    .container {
+      text-align: center;
+      max-width: 600px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+    }
+    p {
+      color: #555;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+  </style>
 </head>
 <body>
-<h1>GitHub → pmxzoom</h1>
-<p>Hello, this is static site.</p>
+  <main class="container">
+    <h1>Hello, pmx_site</h1>
+    <p>
+      基于 GitHub + Cloudflare Pages 部署的静态站点。
+      <br>Push to GitHub → Auto deploy.
+    </p>
+  </main>
 </body>
 </html>
