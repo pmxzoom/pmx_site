@@ -1,0 +1,231 @@
+{
+  "categories": [
+    {
+      "id": "creational",
+      "name": "Creational",
+      "count": 5,
+      "description": "Control object creation, lifetime, and decoupling from concrete types."
+    },
+    {
+      "id": "structural",
+      "name": "Structural",
+      "count": 7,
+      "description": "Compose classes and objects into flexible, larger structures."
+    },
+    {
+      "id": "behavioral",
+      "name": "Behavioral",
+      "count": 11,
+      "description": "Manage algorithms, state transitions, and communication between objects."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "singleton",
+      "name": "Singleton",
+      "category": "Creational",
+      "intent": "Ensure a class has only one instance and provide a global access point to it.",
+      "useCase": "Global diagnostics registry, hardware bus handle, or process-wide configuration.",
+      "tradeoff": "Simplifies shared access but introduces hidden global state; prefer dependency injection where testability matters.",
+      "code": "class Singleton {\npublic:\n  static Singleton& instance() {\n    static Singleton inst; // thread-safe since C++11\n    return inst;\n  }\n  Singleton(const Singleton&) = delete;\n  Singleton& operator=(const Singleton&) = delete;\nprivate:\n  Singleton() = default;\n};"
+    },
+    {
+      "id": "factory-method",
+      "name": "Factory Method",
+      "category": "Creational",
+      "intent": "Define an interface for creating an object, but let subclasses decide which class to instantiate.",
+      "useCase": "Plugin loaders, cross-platform UI widgets, or protocol parser instantiation.",
+      "tradeoff": "Eliminates tight coupling to concrete products at the cost of extra subclass hierarchies.",
+      "code": "class Product {\npublic:\n  virtual ~Product() = default;\n};\n\nclass Creator {\npublic:\n  virtual ~Creator() = default;\n  virtual std::unique_ptr<Product> factory() = 0;\n};\n\nclass ConcreteCreator : public Creator {\n  std::unique_ptr<Product> factory() override {\n    return std::make_unique<ConcreteProduct>();\n  }\n};"
+    },
+    {
+      "id": "abstract-factory",
+      "name": "Abstract Factory",
+      "category": "Creational",
+      "intent": "Provide an interface for creating families of related objects without specifying concrete classes.",
+      "useCase": "Rendering backends (Vulkan vs Metal), cross-OS toolkits, or themed widget families.",
+      "tradeoff": "Guarantees product compatibility within a family, though adding a new product kind requires updating every factory.",
+      "code": "class GUIFactory {\npublic:\n  virtual ~GUIFactory() = default;\n  virtual std::unique_ptr<Button> createButton() = 0;\n  virtual std::unique_ptr<Window> createWindow() = 0;\n};\n\nclass WinFactory : public GUIFactory { /* Windows family */ };\nclass MacFactory : public GUIFactory { /* macOS family */ };"
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "category": "Creational",
+      "intent": "Separate the construction of a complex object from its representation.",
+      "useCase": "HTTP request construction, query builders, or multi-stage configuration objects.",
+      "tradeoff": "Prevents telescoping constructors and enforces step validation while adding a separate builder type.",
+      "code": "class CarBuilder {\npublic:\n  virtual ~CarBuilder() = default;\n  virtual void buildEngine() = 0;\n  virtual void buildBody() = 0;\n  virtual Car result() = 0;\n};\n\nclass Director {\npublic:\n  Car assemble(CarBuilder& b) {\n    b.buildBody();\n    b.buildEngine();\n    return b.result();\n  }\n};"
+    },
+    {
+      "id": "prototype",
+      "name": "Prototype",
+      "category": "Creational",
+      "intent": "Specify the kind of objects to create using a prototypical instance, and clone it.",
+      "useCase": "Scene graph node duplication, document templates, or expensive pre-initialized state copies.",
+      "tradeoff": "Avoids subclass proliferation for creation, though deep-copying cyclic graphs requires care.",
+      "code": "class Prototype {\npublic:\n  virtual ~Prototype() = default;\n  virtual std::unique_ptr<Prototype> clone() const = 0;\n};\n\nclass Concrete : public Prototype {\npublic:\n  std::unique_ptr<Prototype> clone() const override {\n    return std::make_unique<Concrete>(*this);\n  }\n};"
+    },
+    {
+      "id": "adapter",
+      "name": "Adapter",
+      "category": "Structural",
+      "intent": "Convert the interface of a class into another interface clients expect.",
+      "useCase": "Wrapping legacy C APIs, third-party SDKs, or incompatible storage drivers.",
+      "tradeoff": "Enables reuse of existing code without modifying it, adding a thin indirection layer.",
+      "code": "class Target {\npublic:\n  virtual ~Target() = default;\n  virtual void request() = 0;\n};\n\nclass Adaptee {\npublic:\n  void specificRequest();\n};\n\nclass Adapter : public Target {\n  Adaptee adaptee_;\npublic:\n  void request() override { adaptee_.specificRequest(); }\n};"
+    },
+    {
+      "id": "bridge",
+      "name": "Bridge",
+      "category": "Structural",
+      "intent": "Decouple abstraction from implementation so the two can vary independently.",
+      "useCase": "Pimpl idiom in C++ ABI boundaries, platform-independent graphics APIs, or storage engines.",
+      "tradeoff": "Avoids Cartesian explosion of subclasses and hides private headers, at the expense of pointer indirection.",
+      "code": "class Implementor {\npublic:\n  virtual ~Implementor() = default;\n  virtual void op() = 0;\n};\n\nclass Abstraction {\nprotected:\n  std::unique_ptr<Implementor> impl_;\npublic:\n  explicit Abstraction(std::unique_ptr<Implementor> i)\n    : impl_(std::move(i)) {}\n  virtual void feature() = 0;\n};"
+    },
+    {
+      "id": "composite",
+      "name": "Composite",
+      "category": "Structural",
+      "intent": "Compose objects into tree structures to represent part-whole hierarchies.",
+      "useCase": "UI layout trees, filesystem nodes, ASTs, and graphics scene graphs.",
+      "tradeoff": "Lets clients treat leaves and containers uniformly, while making type-specific constraints harder to enforce statically.",
+      "code": "class Component {\npublic:\n  virtual ~Component() = default;\n  virtual void draw() = 0;\n};\n\nclass Leaf : public Component {\n  void draw() override;\n};\n\nclass Composite : public Component {\n  std::vector<std::unique_ptr<Component>> children_;\npublic:\n  void add(std::unique_ptr<Component> c);\n  void draw() override; // traverse children\n};"
+    },
+    {
+      "id": "decorator",
+      "name": "Decorator",
+      "category": "Structural",
+      "intent": "Attach additional responsibilities to an object dynamically without subclassing.",
+      "useCase": "Stream compression/encryption wrappers, HTTP middleware, and caching layers.",
+      "tradeoff": "More composable than inheritance, though deep wrapper stacks can obscure debugging.",
+      "code": "class Stream {\npublic:\n  virtual ~Stream() = default;\n  virtual void write(std::string_view data) = 0;\n};\n\nclass Decorator : public Stream {\nprotected:\n  std::unique_ptr<Stream> inner_;\npublic:\n  explicit Decorator(std::unique_ptr<Stream> s) : inner_(std::move(s)) {}\n  void write(std::string_view data) override { inner_->write(data); }\n};"
+    },
+    {
+      "id": "facade",
+      "name": "Facade",
+      "category": "Structural",
+      "intent": "Provide a unified interface to a set of interfaces in a subsystem.",
+      "useCase": "Coordinating audio/video pipelines, database connection pools, or startup sequences.",
+      "tradeoff": "Reduces client coupling to complex internals without preventing direct subsystem access when needed.",
+      "code": "class SubsystemA { public: void step1(); };\nclass SubsystemB { public: void step2(); };\n\nclass Facade {\n  SubsystemA a_;\n  SubsystemB b_;\npublic:\n  void operation() {\n    a_.step1();\n    b_.step2();\n  }\n};"
+    },
+    {
+      "id": "proxy",
+      "name": "Proxy",
+      "category": "Structural",
+      "intent": "Provide a surrogate or placeholder to control access to another object.",
+      "useCase": "Lazy initialization, access control, rate limiting, or remote RPC stubs.",
+      "tradeoff": "Adds lifecycle, security, or caching controls transparently behind the same interface.",
+      "code": "class Subject {\npublic:\n  virtual ~Subject() = default;\n  virtual void request() = 0;\n};\n\nclass Proxy : public Subject {\n  std::unique_ptr<RealSubject> real_;\npublic:\n  void request() override {\n    if (checkAccess()) {\n      if (!real_) real_ = std::make_unique<RealSubject>();\n      real_->request();\n    }\n  }\n};"
+    },
+    {
+      "id": "flyweight",
+      "name": "Flyweight",
+      "category": "Structural",
+      "intent": "Minimize memory use by sharing common intrinsic state among many objects.",
+      "useCase": "Glyph caches in text editors, particle meshes, or interned symbol tables.",
+      "tradeoff": "Slashes memory footprint dramatically when thousands of instances share immutable state.",
+      "code": "class Flyweight {\npublic:\n  virtual ~Flyweight() = default;\n  virtual void render(const ExtrinsicState& s) const = 0;\n};\n\nclass FlyweightFactory {\n  std::unordered_map<std::string, std::shared_ptr<Flyweight>> pool_;\npublic:\n  std::shared_ptr<Flyweight> get(const std::string& key);\n};"
+    },
+    {
+      "id": "chain-of-responsibility",
+      "name": "Chain of Responsibility",
+      "category": "Behavioral",
+      "intent": "Pass a request along a chain of handlers until an object handles it.",
+      "useCase": "HTTP auth/validation middleware, event bubbling, and logging filters.",
+      "tradeoff": "Decouples sender from receiver, though unhandled requests must be guarded at chain termination.",
+      "code": "class Handler {\n  Handler* next_ = nullptr;\npublic:\n  virtual ~Handler() = default;\n  Handler* setNext(Handler* h) { next_ = h; return h; }\n  virtual void handle(Request r) {\n    if (next_) next_->handle(r);\n  }\n};"
+    },
+    {
+      "id": "command",
+      "name": "Command",
+      "category": "Behavioral",
+      "intent": "Encapsulate a request as an object, allowing parameterization, queueing, and undo.",
+      "useCase": "Editor undo/redo stacks, job queues, macro recording, and transactional batches.",
+      "tradeoff": "Turns actions into first-class values at the cost of a small class or closure per operation.",
+      "code": "class Command {\npublic:\n  virtual ~Command() = default;\n  virtual void execute() = 0;\n  virtual void undo() = 0;\n};\n\nclass Invoker {\n  std::vector<std::unique_ptr<Command>> history_;\npublic:\n  void run(std::unique_ptr<Command> cmd) {\n    cmd->execute();\n    history_.push_back(std::move(cmd));\n  }\n};"
+    },
+    {
+      "id": "iterator",
+      "name": "Iterator",
+      "category": "Behavioral",
+      "intent": "Traverse elements of a collection without exposing its underlying representation.",
+      "useCase": "Custom containers, B-tree cursors, and C++20 ranges/views pipelines.",
+      "tradeoff": "Unifies traversal across lists, trees, and streams; in modern C++ prefer iterator pairs or std::ranges.",
+      "code": "template <typename T>\nclass Iterator {\npublic:\n  virtual ~Iterator() = default;\n  virtual bool hasNext() const = 0;\n  virtual T next() = 0;\n};"
+    },
+    {
+      "id": "mediator",
+      "name": "Mediator",
+      "category": "Behavioral",
+      "intent": "Define an object that encapsulates how a set of objects interact; promote loose coupling.",
+      "useCase": "Dialog control coordination, chat rooms, or multi-component air-traffic style orchestration.",
+      "tradeoff": "Prevents N-to-N spaghetti references, though the mediator itself can grow complex if unchecked.",
+      "code": "class Mediator {\npublic:\n  virtual ~Mediator() = default;\n  virtual void notify(Colleague* sender, Event e) = 0;\n};\n\nclass Colleague {\nprotected:\n  Mediator* med_;\npublic:\n  explicit Colleague(Mediator* m) : med_(m) {}\n};"
+    },
+    {
+      "id": "memento",
+      "name": "Memento",
+      "category": "Behavioral",
+      "intent": "Capture and restore an object's internal state without exposing its structure.",
+      "useCase": "Checkpointing simulations, game save states, and snapshot rollback.",
+      "tradeoff": "Preserves encapsulation during undo/restore, though frequent large snapshots consume memory.",
+      "code": "class Memento {\n  State state_;\npublic:\n  explicit Memento(State s) : state_(std::move(s)) {}\n  const State& state() const { return state_; }\n};\n\nclass Originator {\npublic:\n  Memento save() const;\n  void restore(const Memento& m);\n};"
+    },
+    {
+      "id": "observer",
+      "name": "Observer",
+      "category": "Behavioral",
+      "intent": "Define a one-to-many dependency so that a state change notifies and updates dependents.",
+      "useCase": "Reactive state stores, telemetry listeners, and UI event subscriptions.",
+      "tradeoff": "Enables loose broadcast wiring; watch out for dangling observer pointers (use std::weak_ptr).",
+      "code": "class Observer {\npublic:\n  virtual ~Observer() = default;\n  virtual void update(Event e) = 0;\n};\n\nclass Subject {\n  std::vector<std::weak_ptr<Observer>> obs_;\npublic:\n  void attach(std::weak_ptr<Observer> o) { obs_.push_back(o); }\n  void notify(Event e);\n};"
+    },
+    {
+      "id": "state",
+      "name": "State",
+      "category": "Behavioral",
+      "intent": "Allow an object to alter its behavior when its internal state changes.",
+      "useCase": "TCP connection state machines, parsers, and media player lifecycles.",
+      "tradeoff": "Replaces sprawling switch/if chains with clean state objects; std::variant works great for closed state sets.",
+      "code": "class State {\npublic:\n  virtual ~State() = default;\n  virtual void handle(Context& ctx) = 0;\n};\n\nclass Context {\n  std::unique_ptr<State> state_;\npublic:\n  void setState(std::unique_ptr<State> s) { state_ = std::move(s); }\n  void request() { state_->handle(*this); }\n};"
+    },
+    {
+      "id": "strategy",
+      "name": "Strategy",
+      "category": "Behavioral",
+      "intent": "Define a family of algorithms, encapsulate each one, and make them interchangeable.",
+      "useCase": "Compression algorithms, routing policies, pricing rules, or std::function callbacks.",
+      "tradeoff": "Swaps algorithms cleanly at runtime or compile-time via templates/concepts.",
+      "code": "class Strategy {\npublic:\n  virtual ~Strategy() = default;\n  virtual int compute(int a, int b) const = 0;\n};\n\nclass Add : public Strategy {\n  int compute(int a, int b) const override { return a + b; }\n};\n\nclass Context {\n  const Strategy* s_;\npublic:\n  explicit Context(const Strategy* s) : s_(s) {}\n  int exec(int a, int b) const { return s_->compute(a, b); }\n};"
+    },
+    {
+      "id": "template-method",
+      "name": "Template Method",
+      "category": "Behavioral",
+      "intent": "Define the skeleton of an algorithm, deferring specific steps to subclasses.",
+      "useCase": "Non-Virtual Interface (NVI) idiom, test runners, and document export pipelines.",
+      "tradeoff": "Enforces invariant step ordering while allowing customization via protected hooks.",
+      "code": "class AbstractPipeline {\npublic:\n  virtual ~AbstractPipeline() = default;\n  void run() { step1(); step2(); hook(); }\nprotected:\n  virtual void step1() = 0;\n  virtual void step2() = 0;\n  virtual void hook() {}\n};"
+    },
+    {
+      "id": "visitor",
+      "name": "Visitor",
+      "category": "Behavioral",
+      "intent": "Represent an operation to be performed on elements of an object structure.",
+      "useCase": "AST type checking, code generation, and std::visit over std::variant.",
+      "tradeoff": "Makes adding new operations easy; adding new element types requires updating all visitors.",
+      "code": "class Visitor {\npublic:\n  virtual ~Visitor() = default;\n  virtual void visit(Circle&) = 0;\n  virtual void visit(Rect&) = 0;\n};\n\nclass Shape {\npublic:\n  virtual ~Shape() = default;\n  virtual void accept(Visitor& v) = 0;\n};"
+    },
+    {
+      "id": "interpreter",
+      "name": "Interpreter",
+      "category": "Behavioral",
+      "intent": "Define a grammar and an interpreter that evaluates sentences in that language.",
+      "useCase": "Boolean filter DSLs, rule engines, and lightweight expression evaluators.",
+      "tradeoff": "Straightforward for small grammars; switch to parser generators for complex languages.",
+      "code": "class Expression {\npublic:\n  virtual ~Expression() = default;\n  virtual bool interpret(const Context& ctx) const = 0;\n};\n\nclass AndExpr : public Expression {\n  std::unique_ptr<Expression> left_, right_;\npublic:\n  bool interpret(const Context& ctx) const override {\n    return left_->interpret(ctx) && right_->interpret(ctx);\n  }\n};"
+    }
+  ]
+}

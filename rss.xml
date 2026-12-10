@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>PMX Engineering</title>
+    <link>https://pmxzoom.pages.dev/</link>
+    <description>Notes on C++ systems programming, software architecture, performance engineering, and edge-native web infrastructure.</description>
+    <language>en-us</language>
+    <item>
+      <title>Modern C++ Design Patterns Revisited: Beyond Raw Pointers</title>
+      <link>https://pmxzoom.pages.dev/post/?slug=modern-cpp-design-patterns-revisited</link>
+      <guid isPermaLink="true">https://pmxzoom.pages.dev/post/?slug=modern-cpp-design-patterns-revisited</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <category>Architecture</category>
+      <description>How classic Gang of Four patterns evolve in C++20/23 using value semantics, std::variant, smart pointers, and concepts—without sacrificing clarity.</description>
+    </item>
+    <item>
+      <title>Cloudflare Pages Edge Architecture: Headers, Caching, and Strict CSP</title>
+      <link>https://pmxzoom.pages.dev/post/?slug=cloudflare-pages-edge-architecture</link>
+      <guid isPermaLink="true">https://pmxzoom.pages.dev/post/?slug=cloudflare-pages-edge-architecture</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Edge</category>
+      <description>How to harden a static GitHub + Cloudflare Pages deployment with strict Content-Security-Policy headers, immutable asset caching, and zero-origin latency.</description>
+    </item>
+    <item>
+      <title>Lock-Free SPSC Ring Buffers in Practice</title>
+      <link>https://pmxzoom.pages.dev/post/?slug=lock-free-ring-buffers-in-practice</link>
+      <guid isPermaLink="true">https://pmxzoom.pages.dev/post/?slug=lock-free-ring-buffers-in-practice</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <category>Systems</category>
+      <description>Designing a wait-free single-producer single-consumer queue in C++20 with cache-line padding and acquire-release memory ordering.</description>
+    </item>
+    <item>
+      <title>Cache-Friendly Data Structures: SoA, Flat Maps, and Arenas</title>
+      <link>https://pmxzoom.pages.dev/post/?slug=cache-friendly-data-structures</link>
+      <guid isPermaLink="true">https://pmxzoom.pages.dev/post/?slug=cache-friendly-data-structures</guid>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      <category>Performance</category>
+      <description>Why pointer-chasing containers stall modern CPUs, and how contiguous arrays, Structure-of-Arrays layouts, and arena allocators restore throughput.</description>
+    </item>
+    <item>
+      <title>Zero-Cost Abstractions in C++: Myth, Reality, and Assembly</title>
+      <link>https://pmxzoom.pages.dev/post/?slug=zero-cost-abstractions-cpp</link>
+      <guid isPermaLink="true">https://pmxzoom.pages.dev/post/?slug=zero-cost-abstractions-cpp</guid>
+      <pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate>
+      <category>Systems</category>
+      <description>Separating genuinely zero-overhead C++ abstractions like span and constexpr from hidden costs like type erasure, exceptions, and virtual calls.</description>
+    </item>
+    <item>
+      <title>Building a Zero-Dependency, Content-Decoupled Static Blog</title>
+      <link>https://pmxzoom.pages.dev/post/?slug=building-a-zero-dependency-static-blog</link>
+      <guid isPermaLink="true">https://pmxzoom.pages.dev/post/?slug=building-a-zero-dependency-static-blog</guid>
+      <pubDate>Sat, 05 Sep 2026 00:00:00 +0000</pubDate>
+      <category>Architecture</category>
+      <description>Why separating content into plain Markdown and JSON lets your site outlive frameworks, CI churn, and npm dependency rot.</description>
+    </item>
+  </channel>
+</rss>

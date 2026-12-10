@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found · PMX Engineering</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <div class="empty-state" style="margin:72px auto;max-width:620px;padding:56px 28px;">
+      <div class="badge badge-amber" style="margin-bottom:14px;">HTTP 404</div>
+      <h1 style="font-size:2rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:10px;color:var(--text);">Page Not Found</h1>
+      <p style="margin-bottom:24px;">The route you requested does not exist or may have moved during the site refactor.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary btn-sm" href="/">Back to Home</a>
+        <a class="btn btn-secondary btn-sm" href="/posts/">Browse Articles</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="notfound-search-btn">Search Site (⌘K)</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/notfound.js" defer></script>
+</body>
+</html>

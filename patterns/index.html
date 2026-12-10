@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C++ GoF Design Patterns · PMX Engineering</title>
+  <meta name="description" content="Interactive C++ reference of all 23 classic Gang of Four design patterns with intents, trade-offs, and modern C++ snippets.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>C++ GoF Design Patterns</h1>
+      <p>Interactive reference of all 23 classic Gang of Four patterns—decoupled into structured JSON with real-world use cases, trade-offs, and copy-ready C++ snippets.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-tabs" id="pattern-tabs"></div>
+      <div class="toolbar-controls">
+        <div class="input-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="patterns-search-input" type="text" placeholder="Search pattern, intent, keyword..." autocomplete="off">
+        </div>
+        <span id="patterns-count" style="font-size:0.84rem;color:var(--text-muted);font-family:var(--font-mono);"></span>
+      </div>
+    </div>
+
+    <div class="grid-2" id="patterns-grid"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/markdown.js" defer></script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/patterns.js" defer></script>
+</body>
+</html>

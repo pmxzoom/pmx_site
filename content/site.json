@@ -1,0 +1,34 @@
+{
+  "title": "PMX Engineering",
+  "brandMark": "pmx",
+  "baseUrl": "https://pmxzoom.pages.dev",
+  "tagline": "Notes on C++ systems programming, software architecture, performance engineering, and edge-native web infrastructure.",
+  "copyright": "© 2026 PMX Engineering. Built as a decoupled static publication.",
+  "author": {
+    "name": "PMX",
+    "initials": "PX",
+    "role": "Systems & Edge Infrastructure Engineer",
+    "bio": "Writing about modern C++, low-latency systems, classic architecture patterns, and minimalist web platforms deployed on Cloudflare's global edge."
+  },
+  "hero": {
+    "eyebrow": "Systems, Architecture & Edge Notes",
+    "titlePrefix": "Engineering craft for ",
+    "titleHighlight": "fast systems & clean abstractions",
+    "subtitle": "Deep dives into modern C++20/23, data-oriented performance, timeless design patterns, and zero-overhead static publishing on Cloudflare Pages.",
+    "primaryCta": { "label": "Explore Articles", "href": "/posts/" },
+    "secondaryCta": { "label": "C++ GoF Reference", "href": "/patterns/" }
+  },
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "Articles", "href": "/posts/" },
+    { "label": "Patterns", "href": "/patterns/" },
+    { "label": "Projects", "href": "/projects/" },
+    { "label": "Tags", "href": "/tags/" },
+    { "label": "About", "href": "/about/" }
+  ],
+  "social": [
+    { "label": "GitHub", "url": "https://github.com/pmxzoom/pmx_site" },
+    { "label": "Articles Archive", "url": "/tags/" },
+    { "label": "C++ GoF Catalog", "url": "/patterns/" }
+  ]
+}

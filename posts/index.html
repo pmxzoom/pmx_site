@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Articles · PMX Engineering</title>
+  <meta name="description" content="All engineering articles on C++ systems, performance, architecture, and Cloudflare Pages.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="PMX Engineering RSS" href="/rss.xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Engineering Articles</h1>
+      <p>Long-form technical essays, benchmarks, and architectural notes stored as standalone Markdown files.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-tabs" id="category-tabs"></div>
+      <div class="toolbar-controls">
+        <div class="input-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="posts-search-input" type="text" placeholder="Filter articles..." autocomplete="off">
+        </div>
+        <select id="posts-sort-select" class="select-control" aria-label="Sort articles">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="shortest">Shortest read</option>
+          <option value="longest">Longest read</option>
+        </select>
+        <span id="posts-count" style="font-size:0.84rem;color:var(--text-muted);font-family:var(--font-mono);"></span>
+      </div>
+    </div>
+
+    <div class="grid-2" id="posts-grid"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/posts.js" defer></script>
+</body>
+</html>

@@ -1,528 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="C++ reference of the 23 classic GoF design patterns">
-<meta name="robots" content="index, follow">
-<title>C++ GoF Design Patterns</title>
-<style>
-  :root{
-    --bg:#0d1117; --panel:#161b22; --card:#1c2330; --border:#30363d;
-    --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --green:#7ee787;
-    --purple:#d2a8ff; --orange:#ffa657; --code:#0a0e14; --code-text:#c9d1d9;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    background:var(--bg);color:var(--text);line-height:1.6;
-  }
-  a{color:var(--muted);text-decoration:none}
-  a:hover{color:var(--accent)}
-
-  /* Top bar */
-  .topbar{border-bottom:1px solid var(--border);background:rgba(13,17,23,.9)}
-  .topbar-inner{
-    max-width:1120px;margin:0 auto;padding:16px 20px;
-    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-  }
-  .brand{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px}
-  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-  .search{flex:1;max-width:320px;display:flex;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
-  .search input{background:transparent;border:0;outline:0;color:var(--text);width:100%;font:inherit}
-  .search input::placeholder{color:var(--muted)}
-  .nav{display:flex;gap:18px;margin-left:auto}
-  .nav a{font-size:.9rem}
-
-  /* Hero */
-  .hero{max-width:1120px;margin:0 auto;padding:52px 20px 20px}
-  .hero h1{font-size:2.3rem;letter-spacing:-.02em;margin-bottom:12px}
-  .hero h1 .hl{color:var(--accent)}
-  .hero p{color:var(--muted);max-width:640px}
-  .stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
-  .stat .num{font-size:1.5rem;font-weight:700;color:var(--green)}
-  .stat .lbl{font-size:.82rem;color:var(--muted)}
-
-  /* Sections */
-  main{max-width:1120px;margin:0 auto;padding:10px 20px 60px}
-  section{margin-top:46px}
-  .cat-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
-  .cat-head h2{font-size:1.4rem}
-  .cat-head .tag{font-size:.78rem;padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
-  .cat-head .desc{color:var(--muted);font-size:.9rem}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
-  .card{
-    background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;
-    display:flex;flex-direction:column;transition:border-color .2s,transform .2s;
-  }
-  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
-  .card-top{padding:18px 20px 0}
-  .card-name{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
-  .card-name h3{font-size:1.08rem}
-  .badge{font-size:.72rem;padding:2px 9px;border-radius:6px;white-space:nowrap;text-transform:uppercase}
-  .b-creational{background:rgba(88,166,255,.12);color:var(--accent)}
-  .b-structural{background:rgba(210,168,255,.12);color:var(--purple)}
-  .b-behavioral{background:rgba(126,231,135,.12);color:var(--green)}
-  .intent{color:var(--muted);font-size:.88rem}
-  pre{
-    margin:14px 16px 16px;background:var(--code);border:1px solid var(--border);border-radius:10px;
-    padding:14px;overflow-x:auto;font-family:Consolas,Monaco,"Courier New",monospace;
-    font-size:.8rem;line-height:1.55;color:var(--code-text);
-  }
-  pre .kw{color:var(--purple)}
-  pre .ty{color:var(--accent)}
-  pre .cm{color:var(--muted);font-style:italic}
-  pre .fn{color:var(--orange)}
-
-  footer{border-top:1px solid var(--border);margin-top:50px;padding:26px 20px;text-align:center;color:var(--muted);font-size:.85rem}
-  .empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
-
-  @media (max-width:600px){
-    .hero h1{font-size:1.7rem}
-    .nav{display:none}
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMX Engineering · Systems, C++ & Edge Architecture</title>
+  <meta name="description" content="Notes on C++ systems programming, software architecture, classic GoF patterns, performance engineering, and Cloudflare edge publishing.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="PMX Engineering RSS" href="/rss.xml">
+  <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 <body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div id="site-header"></div>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand"><span class="dot"></span>C++ GoF Patterns</div>
-    <div class="search"><input id="search" type="text" placeholder="Search pattern, intent, keyword..." autocomplete="off"></div>
-    <nav class="nav">
-      <a href="#creational">Creational</a>
-      <a href="#structural">Structural</a>
-      <a href="#behavioral">Behavioral</a>
-    </nav>
-  </div>
-</header>
-
-<div class="hero">
-  <h1>The 23 classic <span class="hl">GoF</span> design patterns in C++</h1>
-  <p>A concise reference of object-oriented design patterns: how objects and classes compose, how responsibility is distributed, and how collaboration is decoupled.</p>
-  <div class="stats">
-    <div class="stat"><div class="num">5</div><div class="lbl">Creational</div></div>
-    <div class="stat"><div class="num">7</div><div class="lbl">Structural</div></div>
-    <div class="stat"><div class="num">11</div><div class="lbl">Behavioral</div></div>
-  </div>
-</div>
-
-<main>
-
-<!-- ============ CREATIONAL ============ -->
-<section id="creational">
-  <div class="cat-head">
-    <h2>Creational</h2><span class="tag">5 patterns</span>
-    <span class="desc">Control object creation and composition.</span>
-  </div>
-  <div class="grid">
-
-    <article class="card" data-cat="creational" data-text="singleton ensure a class has only one instance and provide a global access point">
-      <div class="card-top">
-        <div class="card-name"><h3>Singleton</h3><span class="badge b-creational">Creational</span></div>
-        <div class="intent">Ensure a class has only one instance and provide a global access point to it.</div>
+  <main>
+    <section class="hero">
+      <div class="container" id="hero-section">
+        <div class="hero-eyebrow"><span class="pulse-dot"></span><span>Systems, Architecture &amp; Edge Notes</span></div>
+        <h1 class="hero-title">Engineering craft for <span class="gradient-text">fast systems &amp; clean abstractions</span></h1>
+        <p class="hero-subtitle">Deep dives into modern C++20/23, data-oriented performance, timeless design patterns, and zero-overhead static publishing on Cloudflare Pages.</p>
       </div>
-<pre><code><span class="kw">class</span> <span class="ty">Singleton</span> {
-<span class="kw">public</span>:
-  <span class="kw">static</span> <span class="ty">Singleton</span>&amp; <span class="fn">instance</span>() {
-    <span class="kw">static</span> <span class="ty">Singleton</span> inst; <span class="cm">// thread-safe in C++11+</span>
-    <span class="kw">return</span> inst;
-  }
-  <span class="ty">Singleton</span>(<span class="kw">const</span> <span class="ty">Singleton</span>&amp;) = <span class="kw">delete</span>;
-  <span class="ty">Singleton</span>&amp; <span class="kw">operator=</span>(<span class="kw">const</span> <span class="ty">Singleton</span>&amp;) = <span class="kw">delete</span>;
-<span class="kw">private</span>:
-  <span class="ty">Singleton</span>() = <span class="kw">default</span>;
-};</code></pre>
-    </article>
+    </section>
 
-    <article class="card" data-cat="creational" data-text="factory method define an interface for creating an object but let subclasses decide which class to instantiate">
-      <div class="card-top">
-        <div class="card-name"><h3>Factory Method</h3><span class="badge b-creational">Creational</span></div>
-        <div class="intent">Define an interface for creating an object, but let subclasses decide which class to instantiate.</div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Spotlight</h2>
+            <p class="section-desc">Curated deep dive from the engineering archive.</p>
+          </div>
+        </div>
+        <div id="spotlight-container"></div>
       </div>
-<pre><code><span class="kw">class</span> <span class="ty">Product</span> { <span class="kw">public</span>: <span class="kw">virtual</span> ~<span class="ty">Product</span>() = <span class="kw">default</span>; };
-<span class="kw">class</span> <span class="ty">Creator</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Product</span>&gt; <span class="fn">factory</span>() = 0;
-};
-<span class="kw">class</span> <span class="ty">ConcreteCreator</span> : <span class="kw">public</span> <span class="ty">Creator</span> {
-  <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Product</span>&gt; <span class="fn">factory</span>() <span class="kw">override</span>;
-};</code></pre>
-    </article>
+    </section>
 
-    <article class="card" data-cat="creational" data-text="abstract factory provide an interface for creating families of related objects without specifying concrete classes">
-      <div class="card-top">
-        <div class="card-name"><h3>Abstract Factory</h3><span class="badge b-creational">Creational</span></div>
-        <div class="intent">Provide an interface for creating families of related objects without specifying concrete classes.</div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Latest Articles</h2>
+            <p class="section-desc">Decoupled Markdown essays on systems, compilers, and edge delivery.</p>
+          </div>
+          <a class="section-link" href="/posts/">View all articles →</a>
+        </div>
+        <div class="grid-2" id="recent-posts-grid"></div>
       </div>
-<pre><code><span class="kw">class</span> <span class="ty">GUIFactory</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Button</span>&gt; <span class="fn">createButton</span>() = 0;
-  <span class="kw">virtual</span> <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Window</span>&gt; <span class="fn">createWindow</span>() = 0;
-};
-<span class="kw">class</span> <span class="ty">WinFactory</span> : <span class="kw">public</span> <span class="ty">GUIFactory</span> { <span class="cm">// family</span> };
-<span class="kw">class</span> <span class="ty">MacFactory</span> : <span class="kw">public</span> <span class="ty">GUIFactory</span> { <span class="cm">// family</span> };</code></pre>
-    </article>
+    </section>
 
-    <article class="card" data-cat="creational" data-text="builder separate the construction of a complex object from its representation">
-      <div class="card-top">
-        <div class="card-name"><h3>Builder</h3><span class="badge b-creational">Creational</span></div>
-        <div class="intent">Separate the construction of a complex object from its representation.</div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">C++ GoF Design Patterns</h2>
+            <p class="section-desc">All 23 classic Gang of Four patterns refactored into an interactive reference.</p>
+          </div>
+          <a class="section-link" href="/patterns/">Browse all 23 patterns →</a>
+        </div>
+        <div class="grid-3" id="pattern-categories-grid"></div>
       </div>
-<pre><code><span class="kw">class</span> <span class="ty">CarBuilder</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">buildEngine</span>() = 0;
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">buildBody</span>() = 0;
-  <span class="kw">virtual</span> <span class="ty">Car</span> <span class="fn">result</span>() = 0;
-};
-<span class="kw">class</span> <span class="ty">Director</span> {
-  <span class="ty">Car</span> <span class="fn">assemble</span>(<span class="ty">CarBuilder</span>&amp; b) {
-    b.<span class="fn">buildBody</span>(); b.<span class="fn">buildEngine</span>();
-    <span class="kw">return</span> b.<span class="fn">result</span>();
-  }
-};</code></pre>
-    </article>
+    </section>
 
-    <article class="card" data-cat="creational" data-text="prototype specify the kind of objects to create using a prototypical instance and clone it">
-      <div class="card-top">
-        <div class="card-name"><h3>Prototype</h3><span class="badge b-creational">Creational</span></div>
-        <div class="intent">Specify the kind of objects to create using a prototypical instance, and clone it.</div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Selected Projects</h2>
+            <p class="section-desc">Open-source tooling, lock-free primitives, and static edge experiments.</p>
+          </div>
+          <a class="section-link" href="/projects/">Explore all projects →</a>
+        </div>
+        <div class="grid-2" id="featured-projects-grid"></div>
       </div>
-<pre><code><span class="kw">class</span> <span class="ty">Prototype</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> ~<span class="ty">Prototype</span>() = <span class="kw">default</span>;
-  <span class="kw">virtual</span> <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Prototype</span>&gt; <span class="fn">clone</span>() <span class="kw">const</span> = 0;
-};
-<span class="kw">class</span> <span class="ty">Concrete</span> : <span class="kw">public</span> <span class="ty">Prototype</span> {
-  <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Prototype</span>&gt; <span class="fn">clone</span>() <span class="kw">const</span> <span class="kw">override</span> {
-    <span class="kw">return</span> <span class="ty">std</span>::<span class="fn">make_unique</span>&lt;<span class="ty">Concrete</span>&gt;(*<span class="kw">this</span>);
-  }
-};</code></pre>
-    </article>
+    </section>
 
-  </div>
-</section>
-
-<!-- ============ STRUCTURAL ============ -->
-<section id="structural">
-  <div class="cat-head">
-    <h2>Structural</h2><span class="tag">7 patterns</span>
-    <span class="desc">Compose classes and objects into larger structures.</span>
-  </div>
-  <div class="grid">
-
-    <article class="card" data-cat="structural" data-text="adapter convert the interface of a class into another interface clients expect">
-      <div class="card-top">
-        <div class="card-name"><h3>Adapter</h3><span class="badge b-structural">Structural</span></div>
-        <div class="intent">Convert the interface of a class into another interface clients expect.</div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Topics</h2>
+            <p class="section-desc">Explore articles and references by subject.</p>
+          </div>
+          <a class="section-link" href="/tags/">Open archive &amp; tags →</a>
+        </div>
+        <div class="tag-list" id="home-tags-cloud"></div>
       </div>
-<pre><code><span class="kw">class</span> <span class="ty">Target</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">request</span>() = 0; };
-<span class="kw">class</span> <span class="ty">Adaptee</span> { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">specificRequest</span>(); };
-<span class="kw">class</span> <span class="ty">Adapter</span> : <span class="kw">public</span> <span class="ty">Target</span> {
-  <span class="ty">Adaptee</span> adaptee_;
-<span class="kw">public</span>:
-  <span class="kw">void</span> <span class="fn">request</span>() <span class="kw">override</span> { adaptee_.<span class="fn">specificRequest</span>(); }
-};</code></pre>
-    </article>
+    </section>
+  </main>
 
-    <article class="card" data-cat="structural" data-text="bridge decouple abstraction from implementation so the two can vary independently">
-      <div class="card-top">
-        <div class="card-name"><h3>Bridge</h3><span class="badge b-structural">Structural</span></div>
-        <div class="intent">Decouple abstraction from implementation so the two can vary independently.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Implementor</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">op</span>() = 0; };
-<span class="kw">class</span> <span class="ty">Abstraction</span> {
-<span class="kw">protected</span>:
-  <span class="ty">Implementor</span>* impl_;
-<span class="kw">public</span>:
-  <span class="ty">Abstraction</span>(<span class="ty">Implementor</span>* i) : impl_(i) {}
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">feature</span>() = 0;
-};</code></pre>
-    </article>
+  <div id="site-footer"></div>
 
-    <article class="card" data-cat="structural" data-text="composite compose objects into tree structures to represent part-whole hierarchies">
-      <div class="card-top">
-        <div class="card-name"><h3>Composite</h3><span class="badge b-structural">Structural</span></div>
-        <div class="intent">Compose objects into tree structures to represent part-whole hierarchies.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Component</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">draw</span>() = 0; };
-<span class="kw">class</span> <span class="ty">Leaf</span> : <span class="kw">public</span> <span class="ty">Component</span> { <span class="kw">void</span> <span class="fn">draw</span>() <span class="kw">override</span>; };
-<span class="kw">class</span> <span class="ty">Composite</span> : <span class="kw">public</span> <span class="ty">Component</span> {
-  <span class="ty">std</span>::<span class="ty">vector</span>&lt;<span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Component</span>&gt;&gt; children_;
-<span class="kw">public</span>:
-  <span class="kw">void</span> <span class="fn">add</span>(<span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Component</span>&gt; c);
-  <span class="kw">void</span> <span class="fn">draw</span>() <span class="kw">override</span>; <span class="cm">// traverse children</span>
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="structural" data-text="decorator attach additional responsibilities to an object dynamically without subclassing">
-      <div class="card-top">
-        <div class="card-name"><h3>Decorator</h3><span class="badge b-structural">Structural</span></div>
-        <div class="intent">Attach additional responsibilities to an object dynamically without subclassing.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Component</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">op</span>() = 0; };
-<span class="kw">class</span> <span class="ty">Decorator</span> : <span class="kw">public</span> <span class="ty">Component</span> {
-<span class="kw">protected</span>:
-  <span class="ty">Component</span>* inner_;
-<span class="kw">public</span>:
-  <span class="ty">Decorator</span>(<span class="ty">Component</span>* c) : inner_(c) {}
-  <span class="kw">void</span> <span class="fn">op</span>() <span class="kw">override</span> { inner_-&gt;<span class="fn">op</span>(); }
-};
-<span class="kw">class</span> <span class="ty">CompressionDecorator</span> : <span class="kw">public</span> <span class="ty">Decorator</span> { <span class="cm">// wrap op</span> };</code></pre>
-    </article>
-
-    <article class="card" data-cat="structural" data-text="facade provide a unified interface to a set of interfaces in a subsystem">
-      <div class="card-top">
-        <div class="card-name"><h3>Facade</h3><span class="badge b-structural">Structural</span></div>
-        <div class="intent">Provide a unified interface to a set of interfaces in a subsystem.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">SubsystemA</span> { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">step1</span>(); };
-<span class="kw">class</span> <span class="ty">SubsystemB</span> { <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">step2</span>(); };
-<span class="kw">class</span> <span class="ty">Facade</span> {
-  <span class="ty">SubsystemA</span> a_; <span class="ty">SubsystemB</span> b_;
-<span class="kw">public</span>:
-  <span class="kw">void</span> <span class="fn">operation</span>() { a_.<span class="fn">step1</span>(); b_.<span class="fn">step2</span>(); }
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="structural" data-text="proxy provide a surrogate or placeholder to control access to another object">
-      <div class="card-top">
-        <div class="card-name"><h3>Proxy</h3><span class="badge b-structural">Structural</span></div>
-        <div class="intent">Provide a surrogate or placeholder to control access to another object.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Subject</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">request</span>() = 0; };
-<span class="kw">class</span> <span class="ty">RealSubject</span> : <span class="kw">public</span> <span class="ty">Subject</span> { <span class="kw">void</span> <span class="fn">request</span>() <span class="kw">override</span>; };
-<span class="kw">class</span> <span class="ty">Proxy</span> : <span class="kw">public</span> <span class="ty">Subject</span> {
-  <span class="ty">RealSubject</span>* real_;
-<span class="kw">public</span>:
-  <span class="kw">void</span> <span class="fn">request</span>() <span class="kw">override</span> {
-    <span class="kw">if</span> (<span class="fn">checkAccess</span>()) real_-&gt;<span class="fn">request</span>();
-  }
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="structural" data-text="flyweight minimize memory use by sharing common intrinsic state among many objects">
-      <div class="card-top">
-        <div class="card-name"><h3>Flyweight</h3><span class="badge b-structural">Structural</span></div>
-        <div class="intent">Minimize memory use by sharing common intrinsic state among many objects.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Flyweight</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">action</span>(<span class="kw">const</span> <span class="ty">ExtrinsicState</span>&amp; s) = 0;
-};
-<span class="kw">class</span> <span class="ty">FlyweightFactory</span> {
-  <span class="ty">std</span>::<span class="ty">unordered_map</span>&lt;<span class="ty">std</span>::<span class="ty">string</span>, <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Flyweight</span>&gt;&gt; pool_;
-<span class="kw">public</span>:
-  <span class="ty">Flyweight</span>&amp; <span class="fn">get</span>(<span class="kw">const</span> <span class="ty">std</span>::<span class="ty">string</span>&amp; key);
-};</code></pre>
-    </article>
-
-  </div>
-</section>
-
-<!-- ============ BEHAVIORAL ============ -->
-<section id="behavioral">
-  <div class="cat-head">
-    <h2>Behavioral</h2><span class="tag">11 patterns</span>
-    <span class="desc">Manage algorithms, responsibility, and communication.</span>
-  </div>
-  <div class="grid">
-
-    <article class="card" data-cat="behavioral" data-text="chain of responsibility pass a request along a handler chain until an object handles it">
-      <div class="card-top">
-        <div class="card-name"><h3>Chain of Responsibility</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Pass a request along a handler chain until an object handles it.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Handler</span> {
-  <span class="ty">Handler</span>* next_ = <span class="kw">nullptr</span>;
-<span class="kw">public</span>:
-  <span class="ty">Handler</span>* <span class="fn">setNext</span>(<span class="ty">Handler</span>* h) { next_ = h; <span class="kw">return</span> h; }
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">handle</span>(<span class="ty">Request</span> r) {
-    <span class="kw">if</span> (next_) next_-&gt;<span class="fn">handle</span>(r);
-  }
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="command encapsulate a request as an object allowing parameterization queueing and undo">
-      <div class="card-top">
-        <div class="card-name"><h3>Command</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Encapsulate a request as an object, allowing parameterization, queueing, and undo.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Command</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">execute</span>() = 0; };
-<span class="kw">class</span> <span class="ty">LightOn</span> : <span class="kw">public</span> <span class="ty">Command</span> {
-  <span class="ty">Light</span>&amp; light_;
-<span class="kw">public</span>:
-  <span class="ty">LightOn</span>(<span class="ty">Light</span>&amp; l) : light_(l) {}
-  <span class="kw">void</span> <span class="fn">execute</span>() <span class="kw">override</span> { light_.<span class="fn">on</span>(); }
-};
-<span class="kw">class</span> <span class="ty">Invoker</span> { <span class="ty">Command</span>* cmd_; <span class="kw">public</span>: <span class="kw">void</span> <span class="fn">press</span>() { cmd_-&gt;<span class="fn">execute</span>(); } };</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="iterator traverse elements of a collection without exposing its underlying representation">
-      <div class="card-top">
-        <div class="card-name"><h3>Iterator</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Traverse elements of a collection without exposing its underlying representation.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Iterator</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="kw">bool</span> <span class="fn">hasNext</span>() = 0;
-  <span class="kw">virtual</span> <span class="ty">Item</span> <span class="fn">next</span>() = 0;
-};
-<span class="kw">class</span> <span class="ty">Collection</span> {
-<span class="kw">public</span>:
-  <span class="ty">std</span>::<span class="ty">unique_ptr</span>&lt;<span class="ty">Iterator</span>&gt; <span class="fn">iterator</span>();
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="mediator define an object that encapsulates how a set of objects interact promote loose coupling">
-      <div class="card-top">
-        <div class="card-name"><h3>Mediator</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Define an object that encapsulates how a set of objects interact; promote loose coupling.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Mediator</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">notify</span>(<span class="ty">Colleague</span>* sender, <span class="ty">Event</span> e) = 0;
-};
-<span class="kw">class</span> <span class="ty">Colleague</span> {
-<span class="kw">protected</span>:
-  <span class="ty">Mediator</span>* med_;
-<span class="kw">public</span>:
-  <span class="ty">Colleague</span>(<span class="ty">Mediator</span>* m) : med_(m) {}
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="memento capture and restore an object internal state without exposing its structure">
-      <div class="card-top">
-        <div class="card-name"><h3>Memento</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Capture and restore an object's internal state without exposing its structure.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Memento</span> {
-  <span class="ty">State</span> state_;
-<span class="kw">public</span>:
-  <span class="ty">Memento</span>(<span class="ty">State</span> s) : state_(s) {}
-  <span class="ty">State</span> <span class="fn">state</span>() <span class="kw">const</span> { <span class="kw">return</span> state_; }
-};
-<span class="kw">class</span> <span class="ty">Originator</span> {
-<span class="kw">public</span>:
-  <span class="ty">Memento</span> <span class="fn">save</span>();
-  <span class="kw">void</span> <span class="fn">restore</span>(<span class="kw">const</span> <span class="ty">Memento</span>&amp; m);
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="observer define a one-to-many dependency so that a change notifies and updates its observers">
-      <div class="card-top">
-        <div class="card-name"><h3>Observer</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Define a one-to-many dependency so that a change notifies and updates its observers.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Observer</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">update</span>(<span class="ty">Event</span> e) = 0; };
-<span class="kw">class</span> <span class="ty">Subject</span> {
-  <span class="ty">std</span>::<span class="ty">vector</span>&lt;<span class="ty">Observer</span>*&gt; obs_;
-<span class="kw">public</span>:
-  <span class="kw">void</span> <span class="fn">attach</span>(<span class="ty">Observer</span>* o) { obs_.<span class="fn">push_back</span>(o); }
-  <span class="kw">void</span> <span class="fn">notify</span>(<span class="ty">Event</span> e) { <span class="kw">for</span> (<span class="kw">auto</span>* o : obs_) o-&gt;<span class="fn">update</span>(e); }
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="state allow an object to alter its behavior when its internal state changes">
-      <div class="card-top">
-        <div class="card-name"><h3>State</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Allow an object to alter its behavior when its internal state changes.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">State</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">handle</span>(<span class="ty">Context</span>&amp;) = 0; };
-<span class="kw">class</span> <span class="ty">Context</span> {
-  <span class="ty">State</span>* state_;
-<span class="kw">public</span>:
-  <span class="kw">void</span> <span class="fn">setState</span>(<span class="ty">State</span>* s) { state_ = s; }
-  <span class="kw">void</span> <span class="fn">request</span>() { state_-&gt;<span class="fn">handle</span>(*<span class="kw">this</span>); }
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="strategy define a family of algorithms encapsulate each one and make them interchangeable">
-      <div class="card-top">
-        <div class="card-name"><h3>Strategy</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Define a family of algorithms, encapsulate each one, and make them interchangeable.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Strategy</span> { <span class="kw">public</span>: <span class="kw">virtual</span> <span class="kw">int</span> <span class="fn">compute</span>(<span class="kw">int</span> a, <span class="kw">int</span> b) = 0; };
-<span class="kw">class</span> <span class="ty">Add</span> : <span class="kw">public</span> <span class="ty">Strategy</span> { <span class="kw">int</span> <span class="fn">compute</span>(<span class="kw">int</span> a,<span class="kw">int</span> b) <span class="kw">override</span> { <span class="kw">return</span> a+b; } };
-<span class="kw">class</span> <span class="ty">Multiply</span> : <span class="kw">public</span> <span class="ty">Strategy</span> { <span class="kw">int</span> <span class="fn">compute</span>(<span class="kw">int</span> a,<span class="kw">int</span> b) <span class="kw">override</span> { <span class="kw">return</span> a*b; } };
-<span class="kw">class</span> <span class="ty">Context</span> { <span class="ty">Strategy</span>* s_; <span class="kw">public</span>: <span class="kw">int</span> <span class="fn">exec</span>(<span class="kw">int</span> a,<span class="kw">int</span> b){ <span class="kw">return</span> s_-&gt;<span class="fn">compute</span>(a,b); } };</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="template method define the skeleton of an algorithm deferring steps to subclasses">
-      <div class="card-top">
-        <div class="card-name"><h3>Template Method</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Define the skeleton of an algorithm, deferring steps to subclasses.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">AbstractClass</span> {
-<span class="kw">public</span>:
-  <span class="kw">void</span> <span class="fn">templateMethod</span>() { <span class="fn">step1</span>(); <span class="fn">step2</span>(); <span class="fn">hook</span>(); }
-<span class="kw">protected</span>:
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">step1</span>() = 0;
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">step2</span>() = 0;
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">hook</span>() {}
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="visitor represent an operation to be performed on the elements of an object structure">
-      <div class="card-top">
-        <div class="card-name"><h3>Visitor</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Represent an operation to be performed on elements of an object structure.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Visitor</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">visit</span>(<span class="ty">Circle</span>&amp;) = 0;
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">visit</span>(<span class="ty">Rect</span>&amp;) = 0;
-};
-<span class="kw">class</span> <span class="ty">Element</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="kw">void</span> <span class="fn">accept</span>(<span class="ty">Visitor</span>&amp; v) = 0;
-};</code></pre>
-    </article>
-
-    <article class="card" data-cat="behavioral" data-text="interpreter define a grammar and an interpreter that processes sentences in that language">
-      <div class="card-top">
-        <div class="card-name"><h3>Interpreter</h3><span class="badge b-behavioral">Behavioral</span></div>
-        <div class="intent">Define a grammar and an interpreter that processes sentences in that language.</div>
-      </div>
-<pre><code><span class="kw">class</span> <span class="ty">Expression</span> {
-<span class="kw">public</span>:
-  <span class="kw">virtual</span> <span class="kw">bool</span> <span class="fn">interpret</span>(<span class="kw">const</span> <span class="ty">Context</span>&amp;) = 0;
-};
-<span class="kw">class</span> <span class="ty">Terminal</span> : <span class="kw">public</span> <span class="ty">Expression</span> { <span class="cm">// literal</span> };
-<span class="kw">class</span> <span class="ty">AndExpr</span> : <span class="kw">public</span> <span class="ty">Expression</span> {
-  <span class="ty">Expression</span>* left_; <span class="ty">Expression</span>* right_;
-};</code></pre>
-    </article>
-
-  </div>
-</section>
-
-<div class="empty" id="empty">No pattern matches your search.</div>
-</main>
-
-<footer>
-  Static reference for C++ · GoF catalog from <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>
-</footer>
-
-<script>
-// Progressive enhancement: search only. Cards are already in the DOM.
-(function () {
-  var input = document.getElementById('search');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var empty = document.getElementById('empty');
-  if (!input) return;
-  input.addEventListener('input', function () {
-    var q = input.value.trim().toLowerCase();
-    var visible = 0;
-    cards.forEach(function (card) {
-      var match = !q || card.dataset.text.indexOf(q) !== -1;
-      card.style.display = match ? '' : 'none';
-      if (match) visible++;
-    });
-    empty.style.display = visible ? 'none' : 'block';
-  });
-})();
-</script>
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/home.js" defer></script>
 </body>
 </html>

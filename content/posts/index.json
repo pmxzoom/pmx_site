@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-10T18:41:30Z",
+  "count": 6,
+  "posts": [
+    {
+      "slug": "modern-cpp-design-patterns-revisited",
+      "title": "Modern C++ Design Patterns Revisited: Beyond Raw Pointers",
+      "date": "2026-12-08",
+      "category": "Architecture",
+      "tags": [
+        "cpp",
+        "design-patterns",
+        "gof",
+        "architecture"
+      ],
+      "featured": true,
+      "readMinutes": 6,
+      "excerpt": "How classic Gang of Four patterns evolve in C++20/23 using value semantics, std::variant, smart pointers, and concepts\u2014without sacrificing clarity.",
+      "highlights": [
+        "Replace raw owning pointers with std::unique_ptr and value semantics",
+        "Use std::variant and std::visit for closed Visitor hierarchies",
+        "Model Strategy and Command cleanly with concepts and std::function"
+      ],
+      "file": "/content/posts/modern-cpp-design-patterns-revisited.md"
+    },
+    {
+      "slug": "cloudflare-pages-edge-architecture",
+      "title": "Cloudflare Pages Edge Architecture: Headers, Caching, and Strict CSP",
+      "date": "2026-11-24",
+      "category": "Edge",
+      "tags": [
+        "cloudflare",
+        "security",
+        "csp",
+        "architecture"
+      ],
+      "featured": false,
+      "readMinutes": 5,
+      "excerpt": "How to harden a static GitHub + Cloudflare Pages deployment with strict Content-Security-Policy headers, immutable asset caching, and zero-origin latency.",
+      "highlights": [],
+      "file": "/content/posts/cloudflare-pages-edge-architecture.md"
+    },
+    {
+      "slug": "lock-free-ring-buffers-in-practice",
+      "title": "Lock-Free SPSC Ring Buffers in Practice",
+      "date": "2026-11-10",
+      "category": "Systems",
+      "tags": [
+        "cpp",
+        "concurrency",
+        "lock-free",
+        "performance"
+      ],
+      "featured": false,
+      "readMinutes": 7,
+      "excerpt": "Designing a wait-free single-producer single-consumer queue in C++20 with cache-line padding and acquire-release memory ordering.",
+      "highlights": [],
+      "file": "/content/posts/lock-free-ring-buffers-in-practice.md"
+    },
+    {
+      "slug": "cache-friendly-data-structures",
+      "title": "Cache-Friendly Data Structures: SoA, Flat Maps, and Arenas",
+      "date": "2026-10-19",
+      "category": "Performance",
+      "tags": [
+        "cpp",
+        "performance",
+        "memory",
+        "data-oriented"
+      ],
+      "featured": false,
+      "readMinutes": 6,
+      "excerpt": "Why pointer-chasing containers stall modern CPUs, and how contiguous arrays, Structure-of-Arrays layouts, and arena allocators restore throughput.",
+      "highlights": [],
+      "file": "/content/posts/cache-friendly-data-structures.md"
+    },
+    {
+      "slug": "zero-cost-abstractions-cpp",
+      "title": "Zero-Cost Abstractions in C++: Myth, Reality, and Assembly",
+      "date": "2026-09-28",
+      "category": "Systems",
+      "tags": [
+        "cpp",
+        "compiler",
+        "performance",
+        "abstractions"
+      ],
+      "featured": false,
+      "readMinutes": 5,
+      "excerpt": "Separating genuinely zero-overhead C++ abstractions like span and constexpr from hidden costs like type erasure, exceptions, and virtual calls.",
+      "highlights": [],
+      "file": "/content/posts/zero-cost-abstractions-cpp.md"
+    },
+    {
+      "slug": "building-a-zero-dependency-static-blog",
+      "title": "Building a Zero-Dependency, Content-Decoupled Static Blog",
+      "date": "2026-09-05",
+      "category": "Architecture",
+      "tags": [
+        "architecture",
+        "markdown",
+        "cloudflare",
+        "static-site"
+      ],
+      "featured": false,
+      "readMinutes": 5,
+      "excerpt": "Why separating content into plain Markdown and JSON lets your site outlive frameworks, CI churn, and npm dependency rot.",
+      "highlights": [],
+      "file": "/content/posts/building-a-zero-dependency-static-blog.md"
+    }
+  ]
+}

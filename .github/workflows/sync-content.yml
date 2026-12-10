@@ -1,0 +1,37 @@
+name: Sync Blog Content Feeds
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/posts/*.md"
+      - "content/site.json"
+      - "scripts/sync_content.py"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate index.json, rss.xml, and sitemap.xml
+        run: python3 scripts/sync_content.py
+
+      - name: Commit updated manifests if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/posts/index.json rss.xml sitemap.xml
+            git commit -m "chore: sync blog index, rss, and sitemap"
+            git push
+          fi

@@ -1,0 +1,43 @@
+{
+  "headline": "Building durable software at the intersection of systems engineering and clean web architecture.",
+  "intro": [
+    "PMX Engineering is an independent technical publication focused on how software actually runs on hardware and across global edge networks. Every article aims to bridge theory and production pragmatism—whether that means laying out structs for CPU cache lines or stripping unnecessary build complexity from static web infrastructure.",
+    "This site began as a compact C++ Gang of Four reference and evolved into a full decoupled blog platform. All articles, metadata, projects, and pattern catalogs live independently in clean JSON and Markdown files so content remains portable for decades."
+  ],
+  "principles": [
+    {
+      "title": "Content Decoupling First",
+      "detail": "Articles live as plain Markdown with frontmatter; UI templates remain thin, replaceable shells."
+    },
+    {
+      "title": "Mechanical Sympathy",
+      "detail": "Understand caches, memory ordering, and network round-trips before adding abstractions."
+    },
+    {
+      "title": "Zero Bloat Publishing",
+      "detail": "No tracking scripts, no heavy runtime frameworks, and strict Content-Security-Policy compliance."
+    }
+  ],
+  "stack": [
+    { "group": "Languages", "items": ["C++20 / C++23", "Python", "TypeScript", "SQL", "Rust"] },
+    { "group": "Systems & Runtime", "items": ["Linux Perf", "CMake", "Lock-Free Concurrency", "Memory Allocators"] },
+    { "group": "Edge & Delivery", "items": ["Cloudflare Pages", "Cloudflare Workers", "GitHub Actions", "HTTP Caching & CSP"] }
+  ],
+  "timeline": [
+    {
+      "year": "2026",
+      "title": "Full Decoupled Blog Architecture",
+      "desc": "Refactored the static site into a multi-page publication with Markdown rendering, Cmd+K global search, reading list persistence, RSS/Sitemap automation, and an upgraded GoF pattern reference."
+    },
+    {
+      "year": "2025",
+      "title": "Edge Security & C++20 Reference",
+      "desc": "Introduced strict Cloudflare Pages security headers, Content-Security-Policy rules, and modern C++ idiom notes."
+    },
+    {
+      "year": "2024",
+      "title": "Initial GoF Catalog Launch",
+      "desc": "Published the original single-page C++ catalog covering all 23 classic Gang of Four design patterns."
+    }
+  ]
+}

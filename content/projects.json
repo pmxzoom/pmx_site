@@ -1,0 +1,65 @@
+{
+  "projects": [
+    {
+      "name": "GoF-CPP20",
+      "status": "Active",
+      "category": "C++ Reference",
+      "summary": "Header-only idioms and modern C++20 implementations of all 23 Gang of Four design patterns using std::variant, concepts, and smart pointers.",
+      "stack": ["C++20", "Concepts", "CMake", "Catch2"],
+      "highlights": [
+        "Zero raw owning pointers across all 23 patterns",
+        "Static polymorphism alternatives alongside classic virtual dispatch",
+        "Interactive web reference integrated directly into this site"
+      ],
+      "links": [
+        { "label": "Interactive Reference", "href": "/patterns/" },
+        { "label": "Source Repository", "href": "https://github.com/pmxzoom/pmx_site" }
+      ]
+    },
+    {
+      "name": "LockFreeRing",
+      "status": "Stable",
+      "category": "Systems",
+      "summary": "Single-producer single-consumer (SPSC) wait-free ring buffer tuned for cache-line isolation and predictable tail latency.",
+      "stack": ["C++20", "std::atomic", "Cache Alignment"],
+      "highlights": [
+        "64-byte padding prevents false sharing between head and tail indices",
+        "Acquire/release memory ordering without full sequential consistency overhead",
+        "Sustains sub-20ns average push/pop operations in microbenchmarks"
+      ],
+      "links": [
+        { "label": "Read Architecture Post", "href": "/post/?slug=lock-free-ring-buffers-in-practice" }
+      ]
+    },
+    {
+      "name": "EdgePress Static",
+      "status": "Active",
+      "category": "Web Infrastructure",
+      "summary": "A zero-build, content-decoupled Markdown and JSON publishing engine designed to deploy straight from GitHub to Cloudflare Pages.",
+      "stack": ["Cloudflare Pages", "Vanilla ES6", "CSS Tokens", "Markdown"],
+      "highlights": [
+        "Zero npm dependencies and zero bundler lock-in",
+        "Strict Content-Security-Policy compatibility out of the box",
+        "Built-in Cmd+K search, reading list bookmarks, TOC scroll-spy, and RSS/Sitemap generator"
+      ],
+      "links": [
+        { "label": "Read Design Writeup", "href": "/post/?slug=building-a-zero-dependency-static-blog" }
+      ]
+    },
+    {
+      "name": "ArenaView",
+      "status": "Experimental",
+      "category": "Performance",
+      "summary": "Monotonic arena allocator and intrusive container toolkit for batch-oriented parsers, compilers, and frame-scoped workloads.",
+      "stack": ["C++20", "std::pmr", "Memory Profiling"],
+      "highlights": [
+        "O(1) bump allocation and instant bulk deallocation",
+        "Drop-in std::pmr::memory_resource compatibility",
+        "Reduces heap fragmentation in AST and JSON workloads"
+      ],
+      "links": [
+        { "label": "Read Memory Post", "href": "/post/?slug=cache-friendly-data-structures" }
+      ]
+    }
+  ]
+}
